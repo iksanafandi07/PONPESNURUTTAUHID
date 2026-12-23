@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f1d18">
+  <meta name="description" content="Formulir pendaftaran santri Ma'had Nurut Tauhid.">
+  <title>Pendaftaran Santri — Ma'had Nurut Tauhid</title>
+  <style>
+    :root{
+      --red:#8f1d18;--red2:#b52a20;--orange:#f07824;--ink:#211b1a;
+      --muted:#716966;--cream:#fffaf6;--line:#eee4de;--white:#fff;
+      --shadow:0 18px 55px rgba(56,25,18,.10);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .topline{height:5px;background:linear-gradient(90deg,var(--red),var(--red2),var(--orange))}
+    .wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(238,228,222,.8)}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brandmark{width:54px;height:54px;object-fit:contain;display:block;flex-shrink:0}
+    .brand strong{display:block;font-size:14px;letter-spacing:.01em}
+    .brand small{display:block;color:var(--muted);font-size:11px}
+    .navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:#514744}
+    .navlinks a:hover{color:var(--red2)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(110deg,var(--red),var(--orange));color:white;font-weight:750;font-size:13px;cursor:pointer;box-shadow:0 8px 22px #9b2b2028}
+    .page-hero{background:linear-gradient(118deg,#651713 0%,#8f1d18 48%,#c64b21 100%);color:white;padding:55px 0 62px;position:relative;overflow:hidden}
+    .page-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff22;border-radius:50%;right:-100px;top:-240px;box-shadow:0 0 0 40px #ffffff08,0 0 0 85px #ffffff06}
+    .hero-inner{position:relative;z-index:1}
+    .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffe2ca;font-weight:850}
+    h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+    .page-hero p{color:#f7dfd7;max-width:650px;font-size:14px;margin:0}
+    main{padding:42px 0 75px;background:var(--cream)}
+    .intro{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:22px}
+    .intro p{font-size:13px;color:var(--muted);margin:0}
+    .required-note{font-size:11px;color:var(--muted);white-space:nowrap}
+    .form-card{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow);margin-bottom:18px}
+    .section-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:23px}
+    .section-number{width:37px;height:37px;flex:0 0 37px;border-radius:12px;background:#fff0e8;color:var(--red2);display:grid;place-items:center;font-weight:850}
+    .section-head h2{font-size:18px;margin:0 0 2px;line-height:1.3}
+    .section-head p{font-size:12px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px}
+    .field{min-width:0}
+    .field.full{grid-column:1/-1}
+    label{display:block;font-size:12px;font-weight:750;margin-bottom:7px;color:#403633}
+    label .optional{font-weight:500;color:#938681}
+    input,select,textarea{width:100%;min-height:45px;border:1px solid #e8ddd7;border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);outline:none;font-size:13px}
+    textarea{min-height:85px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f0782418}
+    input::placeholder,textarea::placeholder{color:#b0a49f}
+    .choice-row{display:flex;gap:17px;flex-wrap:wrap;min-height:45px;align-items:center}
+    .choice{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:550}
+    .choice input{width:16px;min-height:16px;height:16px;accent-color:var(--red);padding:0}
+    .hint{font-size:10px;color:var(--muted);margin-top:5px}
+    .upload{border:1px dashed #d9c7bd;background:#fffaf7;border-radius:13px;padding:15px}
+    .upload input{border:0;padding:0;min-height:auto;background:transparent}
+    .form-actions{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:24px}
+    .form-actions p{font-size:11px;color:var(--muted);margin:0;max-width:520px}
+    .btn-secondary{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:11px 18px;background:#fff;color:var(--red);font-weight:750;font-size:13px}
+    .notice{background:#fff3e9;border:1px solid #f3d6c4;color:#70402d;border-radius:13px;padding:13px 15px;font-size:12px;margin-top:18px}
+    footer{background:#211716;color:white;padding:38px 0 20px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    footer p{font-size:11px;color:#c8b8b2;margin:7px 0}
+    footer a{font-size:12px;color:#ffd0ad;font-weight:700}
+    .copyright{border-top:1px solid #ffffff1c;margin-top:25px;padding-top:15px;color:#9f8d87;font-size:10px}
+    @media(max-width:700px){
+      .wrap{width:min(100% - 30px,560px)}
+      .nav{min-height:70px}.brandmark{width:46px;height:46px}.brand strong{font-size:12px}
+      .navlinks{gap:12px;font-size:11px}.navlinks a:not(:first-child){display:none}
+      .nav-cta{padding:10px 13px;font-size:11px}
+      .page-hero{padding:43px 0 48px}
+      main{padding:28px 0 55px}
+      .intro{display:block}.required-note{display:block;margin-top:7px}
+      .grid{grid-template-columns:1fr;gap:14px}
+      .field.full{grid-column:auto}
+      .form-card{border-radius:17px}
+      .form-actions{align-items:stretch}.form-actions .btn,.form-actions .btn-secondary{width:100%}
+    }
+    @media(max-width:380px){.nav-cta{font-size:10px;padding:9px 10px}.brand{gap:7px}.brandmark{width:39px;height:39px}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Kembali ke Beranda Ma'had Nurut Tauhid">
+        <img class="brandmark" src="logo-nurut-tauhid.png" alt="Logo Ma'had Nurut Tauhid">
+        <div><strong>MA'HAD NURUT TAUHID</strong><small>Berilmu • Berakhlak • Berdakwah</small></div>
+      </a>
+      <nav class="navlinks" aria-label="Navigasi">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#profil">Profil</a>
+        <a href="index.html#program">Pendidikan</a>
+      </nav>
+      <a class="nav-cta" href="index.html">Kembali ke Beranda ↗</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">PENERIMAAN SANTRI BARU</div>
+      <h1>Formulir Pendaftaran Santri</h1>
+      <p>Ma'had Nurut Tauhid — Silakan lengkapi data calon santri, alamat, serta data orang tua atau wali dengan benar.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="intro">
+        <p>Isi formulir berikut dengan data yang sesuai dengan dokumen keluarga.</p>
+        <span class="required-note">* Wajib diisi</span>
+      </div>
+
+      <form id="registrationForm">
+        <section class="form-card">
+          <div class="section-head">
+            <div class="section-number">A</div>
+            <div><h2>Keterangan tentang diri santri</h2><p>Identitas calon santri yang akan didaftarkan.</p></div>
+          </div>
+          <div class="grid">
+            <div class="field full"><label for="namaSantri">Nama lengkap santri *</label><input id="namaSantri" name="nama_santri" required autocomplete="name" placeholder="Nama lengkap sesuai dokumen"></div>
+            <div class="field"><label for="nikSantri">NIK (Nomor Induk Kependudukan) *</label><input id="nikSantri" name="nik_santri" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" required placeholder="16 digit NIK"></div>
+            <div class="field"><label>Jenis kelamin *</label><div class="choice-row"><label class="choice"><input type="radio" name="jenis_kelamin" value="Laki-laki" required> Laki-laki</label><label class="choice"><input type="radio" name="jenis_kelamin" value="Perempuan"> Perempuan</label></div></div>
+            <div class="field"><label for="tempatLahir">Tempat lahir *</label><input id="tempatLahir" name="tempat_lahir" required placeholder="Kota/kabupaten"></div>
+            <div class="field"><label for="tanggalLahir">Tanggal lahir *</label><input id="tanggalLahir" name="tanggal_lahir" type="date" required></div>
+            <div class="field"><label for="anakKe">Anak ke-</label><input id="anakKe" name="anak_ke" type="number" min="1" placeholder="Contoh: 2"></div>
+            <div class="field"><label for="jumlahSaudara">Jumlah saudara</label><input id="jumlahSaudara" name="jumlah_saudara" type="number" min="0" placeholder="Jumlah saudara kandung"></div>
+            <div class="field"><label>Status yatim/piatu</label><select name="status_yatim_piatu"><option value="">Pilih jika ada</option><option>Tidak</option><option>Yatim</option><option>Piatu</option><option>Yatim piatu</option></select></div>
+            <div class="field"><label for="sekolah">Sekolah asal *</label><input id="sekolah" name="sekolah_asal" required placeholder="Nama sekolah asal"></div>
+            <div class="field"><label for="kelas">Kelas/jenjang terakhir</label><input id="kelas" name="kelas_terakhir" placeholder="Contoh: Kelas 6 SD"></div>
+            <div class="field"><label for="ukuranBaju">Ukuran baju</label><select id="ukuranBaju" name="ukuran_baju"><option value="">Pilih ukuran</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select></div>
+            <div class="field full"><label for="fotoSantri">Pas foto calon santri <span class="optional">(opsional, sementara)</span></label><div class="upload"><input id="fotoSantri" name="foto_santri" type="file" accept="image/*"><div class="hint">Pilih foto dari perangkat. File belum dikirim atau disimpan ke server.</div></div></div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="section-head">
+            <div class="section-number">B</div>
+            <div><h2>Keterangan alamat santri</h2><p>Alamat tempat tinggal calon santri.</p></div>
+          </div>
+          <div class="grid">
+            <div class="field full"><label for="jalan">Jalan / dusun / kampung *</label><input id="jalan" name="jalan" required placeholder="Nama jalan, dusun, atau kampung"></div>
+            <div class="field"><label for="rtRw">RT / RW</label><input id="rtRw" name="rt_rw" placeholder="Contoh: 02 / 03"></div>
+            <div class="field"><label for="kodePos">Kode pos</label><input id="kodePos" name="kode_pos" inputmode="numeric" maxlength="5" placeholder="5 digit kode pos"></div>
+            <div class="field"><label for="desa">Desa / kelurahan *</label><input id="desa" name="desa" required></div>
+            <div class="field"><label for="kecamatan">Kecamatan *</label><input id="kecamatan" name="kecamatan" required></div>
+            <div class="field"><label for="kabupaten">Kabupaten / kota *</label><input id="kabupaten" name="kabupaten" required></div>
+            <div class="field"><label for="provinsi">Provinsi *</label><input id="provinsi" name="provinsi" required></div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="section-head">
+            <div class="section-number">C</div>
+            <div><h2>Keterangan orang tua & keluarga</h2><p>Lengkapi data ayah dan ibu sesuai dokumen keluarga.</p></div>
+          </div>
+          <div class="grid">
+            <div class="field full"><label for="noKK">Nomor Kartu Keluarga *</label><input id="noKK" name="nomor_kk" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" required placeholder="16 digit nomor KK"></div>
+            <div class="field full"><label for="namaAyah">Nama ayah *</label><input id="namaAyah" name="nama_ayah" required></div>
+            <div class="field"><label for="nikAyah">NIK ayah</label><input id="nikAyah" name="nik_ayah" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK"></div>
+            <div class="field"><label for="pendidikanAyah">Pendidikan terakhir ayah</label><select id="pendidikanAyah" name="pendidikan_ayah"><option value="">Pilih pendidikan</option><option>Tidak sekolah</option><option>SD/MI</option><option>SMP/MTs</option><option>SMA/MA/SMK</option><option>D1/D2/D3</option><option>S1</option><option>S2</option><option>S3</option></select></div>
+            <div class="field"><label for="pekerjaanAyah">Pekerjaan ayah</label><input id="pekerjaanAyah" name="pekerjaan_ayah"></div>
+            <div class="field"><label for="hpAyah">Nomor HP/WA ayah</label><input id="hpAyah" name="hp_ayah" type="tel" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx"></div>
+            <div class="field full"><label for="namaIbu">Nama ibu *</label><input id="namaIbu" name="nama_ibu" required></div>
+            <div class="field"><label for="nikIbu">NIK ibu</label><input id="nikIbu" name="nik_ibu" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK"></div>
+            <div class="field"><label for="pendidikanIbu">Pendidikan terakhir ibu</label><select id="pendidikanIbu" name="pendidikan_ibu"><option value="">Pilih pendidikan</option><option>Tidak sekolah</option><option>SD/MI</option><option>SMP/MTs</option><option>SMA/MA/SMK</option><option>D1/D2/D3</option><option>S1</option><option>S2</option><option>S3</option></select></div>
+            <div class="field"><label for="pekerjaanIbu">Pekerjaan ibu</label><input id="pekerjaanIbu" name="pekerjaan_ibu"></div>
+            <div class="field"><label for="hpIbu">Nomor HP/WA ibu</label><input id="hpIbu" name="hp_ibu" type="tel" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx"></div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="section-head">
+            <div class="section-number">D</div>
+            <div><h2>Keterangan wali</h2><p>Isi jika calon santri memiliki wali selain orang tua.</p></div>
+          </div>
+          <div class="grid">
+            <div class="field"><label for="namaWali">Nama wali</label><input id="namaWali" name="nama_wali"></div>
+            <div class="field"><label for="nikWali">NIK wali</label><input id="nikWali" name="nik_wali" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" placeholder="16 digit NIK"></div>
+            <div class="field"><label for="pekerjaanWali">Pekerjaan wali</label><input id="pekerjaanWali" name="pekerjaan_wali"></div>
+            <div class="field"><label for="hpWali">Nomor HP/WA wali</label><input id="hpWali" name="hp_wali" type="tel" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx"></div>
+            <div class="field full"><label for="alamatWali">Alamat wali</label><textarea id="alamatWali" name="alamat_wali" placeholder="Alamat lengkap wali"></textarea></div>
+          </div>
+        </section>
+
+        <div class="form-card">
+          <div class="notice"><strong>Informasi:</strong> Ini masih tahap tampilan formulir. Database dan pengiriman online belum dipasang, jadi data yang diisi belum tersimpan dan tidak dikirim ke pengelola.</div>
+          <div class="form-actions">
+            <p>Periksa kembali data sebelum melanjutkan. Kolom bertanda * wajib diisi.</p>
+            <a class="btn-secondary" href="index.html">Kembali</a>
+            <button class="btn" type="submit">Periksa Formulir <span>→</span></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><strong>MA'HAD NURUT TAUHID</strong><p>Berilmu • Berakhlak • Berdakwah</p></div>
+        <a href="index.html">← Kembali ke halaman utama</a>
+      </div>
+      <div class="copyright">© 2026 Ma'had Nurut Tauhid. Seluruh Hak Cipta Dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(event){
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      alert('Formulir berhasil diperiksa. Pengiriman online belum tersedia karena database belum dipasang. Data ini belum tersimpan.');
+    });
+  </script>
+</body>
+</html>
